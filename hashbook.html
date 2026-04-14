@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashShelf - Book Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            color: #134E4A;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #134E4A;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #14B8A6;
+            font-weight: 600;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(20, 184, 166, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 40px rgba(20, 184, 166, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #134E4A;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #134E4A;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #99F6E4;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            color: #134E4A;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="number"]::placeholder {
+            color: #6B8F84;
+            font-weight: 500;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #14B8A6;
+            box-shadow: 0 0 15px rgba(20, 184, 166, 0.3);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: rgba(207, 250, 254, 0.3);
+            border-radius: 12px;
+            border: 2px solid #99F6E4;
+        }
+
+        input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #14B8A6;
+        }
+
+        .checkbox-label {
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: #134E4A;
+        }
+
+        .btn {
+            padding: 0.85rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.4);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+            color: white;
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .queue-entry {
+            background: rgba(255, 255, 255, 0.5);
+            border-left: 4px solid #14B8A6;
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(20, 184, 166, 0.15);
+            box-shadow: 0 2px 8px rgba(20, 184, 166, 0.08);
+            transition: all 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        .queue-entry.slide-up {
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        .queue-entry.greedy {
+            border-left-color: #F59E0B;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(245, 158, 11, 0.05) 100%);
+        }
+
+        .queue-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .queue-entry-name {
+            font-weight: 900;
+            color: #134E4A;
+            font-size: 1.1rem;
+        }
+
+        .entry-token {
+            background: #14B8A6;
+            color: white;
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .entry-badge {
+            background: #F59E0B;
+            color: white;
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin-left: 0.5rem;
+        }
+
+        .queue-position {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #14B8A6;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(20, 184, 166, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #14B8A6 0%, #0D9488 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.4);
+        }
+
+        .queue-entry.greedy .progress-fill {
+            background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+        }
+
+        .wait-time {
+            font-size: 0.9rem;
+            color: #14B8A6;
+            font-weight: 700;
+        }
+
+        .queue-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .queue-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .queue-list::-webkit-scrollbar-track {
+            background: rgba(20, 184, 166, 0.1);
+            border-radius: 4px;
+        }
+
+        .queue-list::-webkit-scrollbar-thumb {
+            background: rgba(20, 184, 166, 0.3);
+            border-radius: 4px;
+        }
+
+        .queue-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(20, 184, 166, 0.5);
+        }
+
+        .empty-queue {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6B8F84;
+            font-weight: 600;
+        }
+
+        .admin-section {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(20, 184, 166, 0.08);
+            margin-top: 2rem;
+        }
+
+        .admin-section h2 {
+            font-size: 1.5rem;
+            color: #134E4A;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(153, 246, 228, 0.1) 100%);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #99F6E4;
+        }
+
+        .stat-label {
+            color: #14B8A6;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            color: #134E4A;
+            font-weight: 900;
+            font-size: 1.8rem;
+        }
+
+        .admin-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .controls-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .controls-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+        }
+
+        .queue-entry.highlight-search {
+            border-left-color: #14B8A6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.3), 0 2px 8px rgba(20, 184, 166, 0.15);
+        }
+
+        .token-card-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .token-card-modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .token-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 2px solid #14B8A6;
+            padding: 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.2);
+            animation: slideInToken 0.4s ease;
+        }
+
+        @keyframes slideInToken {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .token-card-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .token-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #14B8A6;
+            margin-bottom: 0.5rem;
+        }
+
+        .token-card-title {
+            font-size: 0.95rem;
+            color: #6B8F84;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .token-card-content {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.05) 0%, rgba(153, 246, 228, 0.05) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .token-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.1);
+        }
+
+        .token-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .token-info-label {
+            color: #6B8F84;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .token-info-value {
+            color: #134E4A;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .token-card-footer {
+            color: #6B8F84;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .btn-close-token {
+            background: #14B8A6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-token:hover {
+            background: #0D9488;
+            transform: translateY(-2px);
+        }
+
+        /* Recent Activity Stack */
+        .activity-panel {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(20, 184, 166, 0.08);
+            margin-top: 2rem;
+        }
+
+        .activity-panel h3 {
+            font-size: 1.25rem;
+            color: #134E4A;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .activity-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.08) 0%, rgba(153, 246, 228, 0.08) 100%);
+            border-left: 4px solid #14B8A6;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .activity-item-name {
+            font-weight: 900;
+            color: #134E4A;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-item-details {
+            color: #6B8F84;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .empty-activity {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6B8F84;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .btn-admin,
+            .btn-clear,
+            .btn-secondary {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .admin-buttons {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .card,
+            .admin-section,
+            .activity-panel {
+                padding: 1.5rem;
+            }
+        }
+
+        .smart-serve-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+            border-radius: 12px;
+            border: 2px solid #C4B5FD;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background: #D1D5DB;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #14B8A6;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            left: 26px;
+        }
+
+        .toggle-label {
+            margin: 0;
+            font-weight: 700;
+            color: #134E4A;
+            cursor: pointer;
+        }
+
+        /* Search Result Display */
+        .search-result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .search-result-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #134E4A;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+            color: white;
+            padding: 0.65rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+        }
+
+        .btn-back:active {
+            transform: translateY(0);
+        }
+
+        .search-result-entry {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid #14B8A6;
+            border-left: 6px solid #14B8A6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(20, 184, 166, 0.15);
+            animation: slideIn 0.4s ease;
+        }
+
+        /* Focus Mode Styling */
+        #searchResultContainer.focus-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        #searchResultContainer.focus-mode .search-result-header {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            margin-bottom: 0;
+        }
+
+        #searchResultContainer.focus-mode .search-result-entry {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border: 3px solid #14B8A6;
+            padding: 2.5rem;
+            box-shadow: 0 10px 50px rgba(20, 184, 166, 0.2);
+        }
+
+        #searchResultContainer.focus-mode .queue-entry {
+            border-left: 8px solid #14B8A6;
+            padding: 2rem;
+            animation: slideIn 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        .book-id-badge {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.15) 0%, rgba(153, 246, 228, 0.15) 100%);
+            border: 2px solid #99F6E4;
+            color: #134E4A;
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 0.35rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HashShelf</h1>
+            <p class="subtitle">Advanced Book Processing System</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Register Student -->
+            <section class="card">
+                <h2>Register Student</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input 
+                            type="text" 
+                            id="studentName" 
+                            placeholder="Enter student name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookTitle">Select Book</label>
+                        <select id="bookTitle" required>
+                            <option value="">-- Choose a Book --</option>
+                            <option value="Book A">Book A</option>
+                            <option value="Book B">Book B</option>
+                            <option value="Book C">Book C</option>
+                            <option value="Book D">Book D</option>
+                            <option value="Book E">Book E</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Register for Book</button>
+                </form>
+            </section>
+
+            <!-- Right Column: Current Queue -->
+            <section class="card">
+                <h2>Queue Status</h2>
+                <div class="controls-group" id="controlsGroup">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="searchToken" 
+                            placeholder="Search token ID"
+                        >
+                    </div>
+                </div>
+                <div class="smart-serve-toggle" id="smartServeToggle">
+                    <div class="toggle-switch" id="smartServeSwitch"></div>
+                    <label class="toggle-label">Smart Serve (SJF)</label>
+                </div>
+                <div id="searchResultContainer" style="display: none;">
+                    <div class="search-result-header">
+                        <button type="button" class="btn-back" onclick="clearSearch()">Back to Library Queue</button>
+                    </div>
+                    <div class="search-result-entry" id="searchResultEntry"></div>
+                </div>
+                <div class="queue-list" id="queueList">
+                    <div class="empty-queue">Queue is empty. Register a student to get started!</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Admin Section -->
+        <section class="admin-section">
+            <h2>Admin Dashboard</h2>
+            
+            <div class="admin-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total in Queue</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Avg Service Time</div>
+                    <div class="stat-value" id="avgServiceTime">0 min</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Processed</div>
+                    <div class="stat-value" id="processedCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">SJF Saves</div>
+                    <div class="stat-value" id="sjfSaves">0 min</div>
+                </div>
+            </div>
+
+            <div class="admin-buttons">
+                <button class="btn btn-admin" id="serveNextBtn" onclick="serveNext()">
+                    Process Next Student
+                </button>
+                <button class="btn btn-clear" id="clearQueueBtn" onclick="clearQueue()">
+                    Clear All Queue
+                </button>
+            </div>
+        </section>
+
+        <!-- Recent Activity Stack Panel -->
+        <section class="activity-panel">
+            <h3>Recent Activity (Last 5 Processed)</h3>
+            <div class="activity-list" id="activityList">
+                <div class="empty-activity">No students processed yet</div>
+            </div>
+        </section>
+
+        <!-- Token Card Modal -->
+        <div class="token-card-modal" id="tokenCardModal">
+            <div class="token-card">
+                <div class="token-card-header">
+                    <div class="token-number" id="tokenDisplay">#HS001</div>
+                    <div class="token-card-title">Book Registration Token</div>
+                </div>
+                <div class="token-card-content">
+                    <div class="token-info-row">
+                        <span class="token-info-label">Student Name</span>
+                        <span class="token-info-value" id="tokenName">John Doe</span>
+                    </div>
+                    <div class="token-info-row">
+                        <span class="token-info-label">Book</span>
+                        <span class="token-info-value" id="tokenBook">Book A</span>
+                    </div>
+                    <div class="token-info-row">
+                        <span class="token-info-label">Queue Position</span>
+                        <span class="token-info-value" id="tokenPosition">#1</span>
+                    </div>
+                    <div class="token-info-row">
+                        <span class="token-info-label">Service Time</span>
+                        <span class="token-info-value" id="tokenServiceTime">5 min</span>
+                    </div>
+                </div>
+                <div class="token-card-footer">Please keep your token safe</div>
+                <button class="btn-close-token" onclick="closeTokenCard()">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== BOOK OBJECT ==========
+        const BOOKS = {
+            'Book A': { id: 'BK-101', title: 'Book A', serviceTime: 5 },
+            'Book B': { id: 'BK-102', title: 'Book B', serviceTime: 3 },
+            'Book C': { id: 'BK-103', title: 'Book C', serviceTime: 8 },
+            'Book D': { id: 'BK-104', title: 'Book D', serviceTime: 2 },
+            'Book E': { id: 'BK-105', title: 'Book E', serviceTime: 6 }
+        };
+
+        // ========== HASHING FUNCTION ==========
+        // Generate hash-based token ID from Name + Timestamp
+        function generateTokenId(name, timestamp) {
+            const combined = name + timestamp;
+            let hash = 0;
+            for (let i = 0; i < combined.length; i++) {
+                const char = combined.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            const absHash = Math.abs(hash);
+            const tokenNum = (absHash % 9000) + 1000;
+            return `HS${String(tokenNum).slice(0, 4)}`;
+        }
+
+        // ========== QUEUE MANAGER WITH DSA ==========
+        class HashShelfManager {
+            constructor() {
+                this.queue = [];
+                this.servedStack = [];
+                this.processed = 0;
+                this.smartServeActive = false;
+                this.sjfTimeSaved = 0;
+            }
+
+            // ===== BINARY SEARCH: Find insertion point to keep sorted by Token ID =====
+            binarySearchInsertionPoint(tokenId) {
+                let left = 0;
+                let right = this.queue.length;
+
+                while (left < right) {
+                    const mid = Math.floor((left + right) / 2);
+                    if (this.queue[mid].token < tokenId) {
+                        left = mid + 1;
+                    } else {
+                        right = mid;
+                    }
+                }
+                return left;
+            }
+
+            // ===== ADD STUDENT: Using binary search to maintain sorted order =====
+            addStudent(name, bookTitle) {
+                const timestamp = Date.now();
+                const token = generateTokenId(name, timestamp);
+                const book = BOOKS[bookTitle];
+
+                const entry = {
+                    id: timestamp,
+                    name,
+                    book: book.title,
+                    bookId: book.id,
+                    token,
+                    serviceTime: book.serviceTime,
+                    joinedAt: new Date(),
+                    position: 0
+                };
+
+                // Insert using binary search to maintain sorted order by token ID
+                const insertIndex = this.binarySearchInsertionPoint(token);
+                this.queue.splice(insertIndex, 0, entry);
+
+                // Update positions
+                this.updatePositions();
+                return entry;
+            }
+
+            // Update positions for all entries
+            updatePositions() {
+                this.queue.forEach((entry, index) => {
+                    entry.position = index + 1;
+                });
+            }
+
+            // ===== GREEDY ALGORITHM: Serve shortest job first =====
+            getNextToServe() {
+                if (this.queue.length === 0) return null;
+
+                if (this.smartServeActive) {
+                    // Greedy: Find student with shortest service time (SJF)
+                    let minIndex = 0;
+                    let minTime = this.queue[0].serviceTime;
+
+                    for (let i = 1; i < this.queue.length; i++) {
+                        if (this.queue[i].serviceTime < minTime) {
+                            minTime = this.queue[i].serviceTime;
+                            minIndex = i;
+                        }
+                    }
+
+                    // Calculate time saved by SJF vs FIFO
+                    const fifoTime = this.queue[0].serviceTime;
+                    const sjfTime = this.queue[minIndex].serviceTime;
+                    this.sjfTimeSaved += (fifoTime - sjfTime);
+
+                    return minIndex;
+                } else {
+                    // FIFO: Serve first in queue (index 0)
+                    return 0;
+                }
+            }
+
+            // Serve next student (remove and push to stack)
+            serveNext() {
+                const nextIndex = this.getNextToServe();
+                if (nextIndex === null) return null;
+
+                const served = this.queue.splice(nextIndex, 1)[0];
+                this.processed++;
+                this.updatePositions();
+
+                // Push to stack for recent activity
+                this.servedStack.push(served);
+
+                return served;
+            }
+
+            // Clear entire queue
+            clearQueue() {
+                this.queue = [];
+                this.updatePositions();
+            }
+
+            // Linear search for token ID
+            searchToken(tokenId) {
+                for (let i = 0; i < this.queue.length; i++) {
+                    if (this.queue[i].token.toUpperCase() === tokenId.toUpperCase()) {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            // ===== BINARY SEARCH: Find token ID in sorted queue =====
+            // low = 0, high = length - 1
+            // While low <= high, check mid
+            binarySearchToken(tokenId) {
+                let low = 0;
+                let high = this.queue.length - 1;
+
+                while (low <= high) {
+                    const mid = Math.floor((low + high) / 2);
+                    const midToken = this.queue[mid].token.toUpperCase();
+                    const searchToken = tokenId.toUpperCase();
+
+                    if (midToken === searchToken) {
+                        // Found the student
+                        return mid;
+                    } else if (midToken < searchToken) {
+                        // Token is in the right half
+                        low = mid + 1;
+                    } else {
+                        // Token is in the left half
+                        high = mid - 1;
+                    }
+                }
+
+                // Not found
+                return -1;
+            }
+
+            // Toggle smart serve (SJF)
+            toggleSmartServe() {
+                this.smartServeActive = !this.smartServeActive;
+                return this.smartServeActive;
+            }
+
+            getStats() {
+                const avgServiceTime = this.queue.length > 0
+                    ? Math.round(this.queue.reduce((sum, e) => sum + e.serviceTime, 0) / this.queue.length)
+                    : 0;
+
+                return {
+                    total: this.queue.length,
+                    avgServiceTime,
+                    processed: this.processed,
+                    sjfSaved: this.sjfTimeSaved
+                };
+            }
+        }
+
+        // Initialize
+        const hashShelf = new HashShelfManager();
+        let currentSearchIndex = -1;
+        let isSearchMode = false;
+        let searchedStudent = null;
+        let filteredView = false;  // Track if filtered (search) view is active
+
+        // ========== FORM SUBMISSION ==========
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+            const bookTitle = document.getElementById('bookTitle').value;
+
+            if (name && bookTitle) {
+                const entry = hashShelf.addStudent(name, bookTitle);
+                renderQueue();
+                updateStats();
+                showTokenCard(entry);
+
+                document.getElementById('registerForm').reset();
+            }
+        });
+
+        // ========== SEARCH FUNCTIONALITY - BINARY SEARCH ==========
+        document.getElementById('searchToken').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.trim();
+
+            if (searchTerm.length > 0) {
+                // Use binary search to find student in sorted queue (READ-ONLY)
+                currentSearchIndex = hashShelf.binarySearchToken(searchTerm);
+
+                if (currentSearchIndex !== -1) {
+                    // Student found - enter filtered view
+                    filteredView = true;
+                    isSearchMode = true;
+                    searchedStudent = hashShelf.queue[currentSearchIndex];
+                    renderSearchResult();
+                } else {
+                    // Student not found - show full queue
+                    filteredView = false;
+                    isSearchMode = false;
+                    searchedStudent = null;
+                    renderQueue();
+                }
+            } else {
+                // Search cleared - return to full queue view
+                filteredView = false;
+                isSearchMode = false;
+                searchedStudent = null;
+                currentSearchIndex = -1;
+                renderQueue();
+            }
+        });
+
+        // ========== SMART SERVE TOGGLE ==========
+        document.getElementById('smartServeToggle').addEventListener('click', () => {
+            const isActive = hashShelf.toggleSmartServe();
+            const toggle = document.getElementById('smartServeSwitch');
+            if (isActive) {
+                toggle.classList.add('active');
+            } else {
+                toggle.classList.remove('active');
+            }
+        });
+
+        // ========== RENDER SEARCH RESULT - FOCUS MODE ==========
+        function renderSearchResult() {
+            const searchResultContainer = document.getElementById('searchResultContainer');
+            const queueList = document.getElementById('queueList');
+            const searchResultEntry = document.getElementById('searchResultEntry');
+
+            if (searchedStudent) {
+                // Hide full queue, show focused search result
+                queueList.style.display = 'none';
+                searchResultContainer.style.display = 'flex';
+                searchResultContainer.classList.add('focus-mode');
+
+                const isGreedy = hashShelf.smartServeActive && currentSearchIndex === hashShelf.getNextToServe() ? 'greedy' : '';
+
+                searchResultEntry.innerHTML = `
+                    <div class="queue-entry ${isGreedy}" style="animation: none; max-width: 100%; width: 100%;">
+                        <div class="queue-entry-header">
+                            <div>
+                                <div class="queue-entry-name" style="font-size: 1.4rem; margin-bottom: 0.5rem;">${searchedStudent.name}</div>
+                                <div class="book-id-badge">${searchedStudent.book} - Book ID: ${searchedStudent.bookId}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <span class="entry-token" style="font-size: 1rem; padding: 0.5rem 1rem;">${searchedStudent.token}</span>
+                                ${isGreedy ? '<div style="margin-top: 0.5rem;"><span class="entry-badge">SJF Selected</span></div>' : ''}
+                            </div>
+                        </div>
+
+                        <div class="queue-position" style="margin-top: 1.5rem; font-size: 1.1rem;">
+                            <span style="font-weight: 700;">Queue Position: #${searchedStudent.position} of ${hashShelf.queue.length}</span>
+                        </div>
+
+                        <div class="progress-bar" style="margin-top: 1.5rem; height: 12px;">
+                            <div class="progress-fill" style="width: ${(searchedStudent.position / hashShelf.queue.length) * 100}%; height: 100%;"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // ========== CLEAR SEARCH ==========
+        function clearSearch() {
+            // Reset all search-related state
+            filteredView = false;
+            isSearchMode = false;
+            searchedStudent = null;
+            currentSearchIndex = -1;
+            document.getElementById('searchToken').value = '';
+            
+            const searchResultContainer = document.getElementById('searchResultContainer');
+            const queueList = document.getElementById('queueList');
+            
+            // Hide search result, show full queue
+            searchResultContainer.style.display = 'none';
+            searchResultContainer.classList.remove('focus-mode');
+            queueList.style.display = 'block';
+            
+            // Full render: rebuilds entire queue with staggered animations
+            renderQueue();
+        }
+
+        // ========== RENDER QUEUE (FULL/NORMAL VIEW) ==========
+        function renderQueue() {
+            const queueList = document.getElementById('queueList');
+            const searchResultContainer = document.getElementById('searchResultContainer');
+
+            // If in filtered view, skip queue rendering
+            if (filteredView) {
+                return;
+            }
+
+            // Ensure search result is hidden and queue is visible
+            searchResultContainer.style.display = 'none';
+            searchResultContainer.classList.remove('focus-mode');
+            queueList.style.display = 'block';
+
+            if (hashShelf.queue.length === 0) {
+                queueList.innerHTML = '<div class="empty-queue">Queue is empty. Register a student to get started!</div>';
+                return;
+            }
+
+            // Render full queue with staggered animation delays
+            queueList.innerHTML = hashShelf.queue.map((entry, index) => {
+                const isGreedy = hashShelf.smartServeActive && index === hashShelf.getNextToServe() ? 'greedy' : '';
+                const animationDelay = `${index * 0.1}s`;  // Stagger: 0s, 0.1s, 0.2s, etc.
+
+                return `
+                    <div class="queue-entry ${isGreedy}" style="animation-delay: ${animationDelay};">
+                        <div class="queue-entry-header">
+                            <div>
+                                <div class="queue-entry-name">${entry.name}</div>
+                                <div class="book-id-badge">Book ID: ${entry.bookId}</div>
+                            </div>
+                            <div>
+                                <span class="entry-token">${entry.token}</span>
+                                ${isGreedy ? '<span class="entry-badge">SJF Selected</span>' : ''}
+                            </div>
+                        </div>
+
+                        <div class="queue-position">
+                            <span>Queue Position: #${entry.position}</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(entry.position / hashShelf.queue.length) * 100}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ========== RENDER RECENT ACTIVITY (STACK) ==========
+        function renderActivity() {
+            const activityList = document.getElementById('activityList');
+
+            if (hashShelf.servedStack.length === 0) {
+                activityList.innerHTML = '<div class="empty-activity">No students processed yet</div>';
+                return;
+            }
+
+            // Display last 5 items (LIFO - most recent first)
+            const recentItems = hashShelf.servedStack.slice(-5).reverse();
+
+            activityList.innerHTML = recentItems.map(item => `
+                <div class="activity-item">
+                    <div class="activity-item-name">${item.name}</div>
+                    <div class="activity-item-details">
+                        ${item.bookId} | Token: ${item.token}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== UPDATE STATS ==========
+        function updateStats() {
+            const stats = hashShelf.getStats();
+            document.getElementById('totalCount').textContent = stats.total;
+            document.getElementById('avgServiceTime').textContent = stats.avgServiceTime + ' min';
+            document.getElementById('processedCount').textContent = stats.processed;
+            document.getElementById('sjfSaves').textContent = stats.sjfSaved + ' min';
+        }
+
+        // ========== SERVE NEXT ==========
+        function serveNext() {
+            if (hashShelf.queue.length === 0) {
+                alert('Queue is empty!');
+                return;
+            }
+
+            // Clear search mode if active
+            if (isSearchMode) {
+                clearSearch();
+            }
+
+            hashShelf.serveNext();
+            renderQueue();
+            renderActivity();
+            updateStats();
+        }
+
+        // ========== CLEAR QUEUE ==========
+        function clearQueue() {
+            if (hashShelf.queue.length > 0) {
+                if (confirm('Clear entire queue?')) {
+                    hashShelf.clearQueue();
+                    currentSearchIndex = -1;
+                    isSearchMode = false;
+                    searchedStudent = null;
+                    document.getElementById('searchToken').value = '';
+                    const searchResultContainer = document.getElementById('searchResultContainer');
+                    searchResultContainer.style.display = 'none';
+                    renderQueue();
+                    updateStats();
+                }
+            }
+        }
+
+        // ========== TOKEN CARD MODAL ==========
+        function showTokenCard(entry) {
+            document.getElementById('tokenDisplay').textContent = `#${entry.token}`;
+            document.getElementById('tokenName').textContent = entry.name;
+            document.getElementById('tokenBook').textContent = entry.book;
+            document.getElementById('tokenPosition').textContent = `#${entry.position}`;
+            document.getElementById('tokenServiceTime').textContent = `${entry.serviceTime} min`;
+
+            const modal = document.getElementById('tokenCardModal');
+            modal.classList.add('show');
+        }
+
+        function closeTokenCard() {
+            const modal = document.getElementById('tokenCardModal');
+            modal.classList.remove('show');
+        }
+
+        // ========== INITIAL RENDER ==========
+        renderQueue();
+        updateStats();
+        renderActivity();
+    </script>
+</body>
+</html>
